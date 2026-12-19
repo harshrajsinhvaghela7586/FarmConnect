@@ -18,8 +18,8 @@ jobs:
 
       - name: Checking If Readme and prices.csv are Available or not
         run: |
-            test -f Readme.md || { echo "README.md is missing"; exit 1; }
-            test -f prices.csv || { echo "prices.csv is missing"; exit 1; }
+          test -f Readme.md || { echo "README.md is missing"; exit 1; }
+          test -f prices.csv || { echo "prices.csv is missing"; exit 1; }
 
       - name: Complate CI Pipeline
         run: echo "FarmConnect build passed"
