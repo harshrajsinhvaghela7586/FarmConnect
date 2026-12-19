@@ -11,16 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
       - name: Check out code
-        run: actions/checkoutv4@
+        uses: actions/checkout@v4
 
       - name: List Project Files
         run: ls -la
 
       - name: Checking If Readme and prices.csv are Available or not
         run: |
-            test -f Readme.md || {echo "Readme.md is Missing"; exit 1}
-            test -f prices.csv || {echo "Prices.csv is Missing"; exit 1}
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f prices.csv || { echo "prices.csv is missing"; exit 1; }
 
       - name: Complate CI Pipeline
-        run: echo ""FarmConnect build passed"
+        run: echo "FarmConnect build passed"
 
