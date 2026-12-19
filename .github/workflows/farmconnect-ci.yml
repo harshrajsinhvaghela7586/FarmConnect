@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
       - name: Check out code
-        run: actions/checkoutv4@
+        uses: actions/checkout@v4
 
       - name: List Project Files
         run: ls -la
