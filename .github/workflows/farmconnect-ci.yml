@@ -2,25 +2,25 @@ name: FarmConnect CI
 
 on:
   push:
-  branches: [main]
-  pull:
-  branches: [main]
+  branch: [main]
+  pull_request:
+  branch: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps: 
-    -name: Check out code
-    runs: actions/checkout@v4
+    - name: Check out code
+      runs: actions/checkout@v4
 
-    -name: List Project Files
-    runs: ls -la
+    - name: List Project Files
+      runs: ls -la
 
-    -name: Checking If Readme and prices.csv are Available or not
-    runs: |
+    - name: Checking If Readme and prices.csv are Available or not
+      runs: |
           test -f Readme.md || {echo "Readme.md is Missing"; exit 1}
           test -f prices.csv || {echo "Prices.csv is Missing"; exit 1}
 
-    -name: Complate CI Pipeline
-    runs: echo "Complete CI Pipeline"
+    - name: Complate CI Pipeline
+      runs: echo ""FarmConnect build passed"
 
